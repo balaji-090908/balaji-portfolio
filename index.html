@@ -104,6 +104,48 @@ footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 @media(max-width:850px){.hero{grid-template-columns:1fr;gap:20px;padding-top:140px}.visual{min-height:400px}.about-layout{grid-template-columns:1fr}.skills-grid{grid-template-columns:repeat(2,1fr)}.section-top{display:block}.section-note{margin-top:15px}.contact-mark{display:none}}
 @media(max-width:620px){.wrap{width:calc(100% - 30px)}.nav{height:68px}.menu{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;width:100%;background:#0b101d;padding:22px 25px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.nav-cta{display:none}.hero{min-height:auto;padding:130px 0 70px}.hero h1{font-size:4.2rem}.hero-meta{gap:13px;flex-wrap:wrap}.visual{min-height:330px}.orbit{width:290px}.core{width:140px;height:140px;font-size:2.7rem}.fl1{right:-5px;top:30px}.fl2{left:-5px;bottom:40px}.fl3{right:0;bottom:0}section{padding:78px 0}.about-main,.about-side{padding:23px}.stats{grid-template-columns:1fr}.skills-grid{grid-template-columns:1fr 1fr}.skill-card{padding:17px;min-height:165px}.projects,.journey-grid,.cert-grid{grid-template-columns:1fr}.project-card{min-height:0;padding:23px}.contact-box{padding:28px 22px}.section-top{margin-bottom:28px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Interactive motion layer */
+html{scrollbar-color:var(--blue) var(--bg)}
+body{--pointer-x:50vw;--pointer-y:30vh}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.18;background:radial-gradient(420px circle at var(--pointer-x) var(--pointer-y),rgba(88,200,255,.13),transparent 65%)}
+header,main,footer{position:relative;z-index:1}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--violet));z-index:100;box-shadow:0 0 14px rgba(88,200,255,.65)}
+.logo em{animation:logoPulse 2.8s ease-in-out infinite}
+.orbit{animation:orbitFloat 7s ease-in-out infinite}
+.orbit:before{animation:orbitSpin 22s linear infinite}
+.orbit:after{animation:orbitSpin 28s linear infinite reverse}
+.core{animation:coreGlow 4s ease-in-out infinite}
+.float-label{animation:labelFloat 5s ease-in-out infinite}
+.fl2{animation-delay:-1.6s}.fl3{animation-delay:-3.1s}
+.hero-content .kicker{animation:riseIn .7s both}
+.hero-content h1{animation:riseIn .8s .12s both}
+.hero-content h2{animation:riseIn .8s .22s both}
+.hero-content .hero-copy{animation:riseIn .8s .32s both}
+.hero-content .hero-actions{animation:riseIn .8s .42s both}
+.hero-content .hero-meta{animation:riseIn .8s .52s both}
+.skill-card,.project-card,.journey-card,.cert-card,.stat,.about-main,.about-side{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.skill-card:hover,.project-card:hover,.journey-card:hover,.cert-card:hover,.stat:hover{box-shadow:0 18px 45px rgba(0,0,0,.28),0 0 25px rgba(88,200,255,.08);border-color:rgba(88,200,255,.5)}
+.skill-card:hover .skill-line{width:100%;transition:width .45s}
+.btn-main{box-shadow:0 0 0 rgba(88,200,255,0)}
+.btn-main:hover{box-shadow:0 8px 30px rgba(88,200,255,.24)}
+.navlinks a{position:relative}
+.navlinks a:after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:1px;background:var(--blue);transition:right .25s}
+.navlinks a:hover:after,.navlinks a.active:after{right:0}
+.reveal.visible .section-top{animation:riseIn .7s both}
+.reveal.visible .about-main,.reveal.visible .about-side,.reveal.visible .stat,.reveal.visible .skill-card,.reveal.visible .project-card,.reveal.visible .journey-card,.reveal.visible .cert-card{animation:riseIn .65s both}
+.reveal.visible .about-side,.reveal.visible .stat:nth-child(2),.reveal.visible .skill-card:nth-child(2),.reveal.visible .project-card:nth-child(2),.reveal.visible .journey-card:nth-child(2),.reveal.visible .cert-card:nth-child(2){animation-delay:.1s}
+.reveal.visible .stat:nth-child(3),.reveal.visible .skill-card:nth-child(3),.reveal.visible .journey-card:nth-child(3),.reveal.visible .cert-card:nth-child(3){animation-delay:.2s}
+.reveal.visible .skill-card:nth-child(4),.reveal.visible .journey-card:nth-child(4){animation-delay:.3s}
+@keyframes riseIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes orbitFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes orbitSpin{to{rotate:360deg}}
+@keyframes coreGlow{0%,100%{box-shadow:0 0 45px rgba(88,200,255,.13)}50%{box-shadow:0 0 78px rgba(88,200,255,.32)}}
+@keyframes labelFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes logoPulse{0%,100%{text-shadow:0 0 0 rgba(88,200,255,0)}50%{text-shadow:0 0 14px rgba(88,200,255,.65)}}
+@media(max-width:620px){body:after{display:none}.orbit{animation:none}.float-label{animation:none}}
+@media(prefers-reduced-motion:reduce){body:after{display:none}.scroll-progress{display:none}.orbit,.orbit:before,.orbit:after,.core,.float-label,.logo em,.hero-content>*{animation:none!important}.skill-card,.project-card,.journey-card,.cert-card,.stat{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -185,5 +227,21 @@ links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.clas
 document.getElementById('year').textContent=new Date().getFullYear();
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+const progress=document.createElement('div');progress.className='scroll-progress';document.body.appendChild(progress);
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let scrollTick=false;
+window.addEventListener('scroll',()=>{if(scrollTick)return;scrollTick=true;requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';scrollTick=false})},{passive:true});
+if(!reduced && matchMedia('(pointer:fine)').matches){
+ document.addEventListener('pointermove',e=>{document.body.style.setProperty('--pointer-x',e.clientX+'px');document.body.style.setProperty('--pointer-y',e.clientY+'px')},{passive:true});
+ document.querySelectorAll('.skill-card,.project-card,.journey-card,.cert-card').forEach(card=>{
+  card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(850px) rotateX('+(-y*4)+'deg) rotateY('+(x*5)+'deg) translateY(-4px)'});
+  card.addEventListener('pointerleave',()=>card.style.transform='');
+ });
+}
+const navItems=[...document.querySelectorAll('.navlinks a')],sections=navItems.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const navObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){navItems.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-35% 0px -55% 0px'});
+sections.forEach(section=>navObserver.observe(section));
+
 </script>
 </body></html>
