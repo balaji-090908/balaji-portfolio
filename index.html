@@ -146,6 +146,23 @@ header,main,footer{position:relative;z-index:1}
 @media(max-width:620px){body:after{display:none}.orbit{animation:none}.float-label{animation:none}}
 @media(prefers-reduced-motion:reduce){body:after{display:none}.scroll-progress{display:none}.orbit,.orbit:before,.orbit:after,.core,.float-label,.logo em,.hero-content>*{animation:none!important}.skill-card,.project-card,.journey-card,.cert-card,.stat{transition:none!important}}
 
+
+/* Continuous ambient motion */
+body:before{animation:ambientDrift 18s ease-in-out infinite alternate}
+.ambient-particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.ambient-particle{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(115,207,255,.8);box-shadow:0 0 12px rgba(88,200,255,.65);opacity:0;animation:particleRise var(--duration) linear var(--delay) infinite}
+.motion-marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(12,18,32,.56);padding:16px 0;position:relative}
+.marquee-track{display:flex;width:max-content;animation:marqueeSlide 32s linear infinite}
+.marquee-group{display:flex;align-items:center;gap:30px;padding-right:30px;white-space:nowrap;font:11px var(--mono);letter-spacing:.16em;color:#9eacc3}
+.marquee-group b{font-weight:500;color:var(--blue)}
+.marquee-dot{color:var(--violet);font-size:16px}
+.motion-marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes particleRise{0%{transform:translate3d(0,25px,0) scale(.45);opacity:0}12%{opacity:.65}80%{opacity:.35}100%{transform:translate3d(var(--drift),-110vh,0) scale(1.15);opacity:0}}
+@keyframes ambientDrift{0%{background-position:0% 0%,0% 0%}100%{background-position:18% 10%,-12% 15%}}
+@keyframes marqueeSlide{to{transform:translateX(-50%)}}
+@media(max-width:620px){.marquee-group{gap:18px;font-size:9px}.marquee-track{animation-duration:25s}}
+@media(prefers-reduced-motion:reduce){.ambient-particles{display:none}.marquee-track{animation:none}.motion-marquee{overflow:auto}}
+
 </style>
 </head>
 <body>
@@ -171,6 +188,12 @@ header,main,footer{position:relative;z-index:1}
 </div>
 <div class="scroll">SCROLL TO EXPLORE &nbsp; ↓</div>
 </section>
+<div class="motion-marquee" aria-label="Areas of interest">
+ <div class="marquee-track">
+  <div class="marquee-group"><b>CODE</b><span class="marquee-dot">✳</span> BUILD <span class="marquee-dot">✳</span> CREATE <span class="marquee-dot">✳</span> LEARN <span class="marquee-dot">✳</span> PROBLEM SOLVING <span class="marquee-dot">✳</span> ARTIFICIAL INTELLIGENCE <span class="marquee-dot">✳</span> CREATIVE EDITING <span class="marquee-dot">✳</span></div>
+  <div class="marquee-group" aria-hidden="true"><b>CODE</b><span class="marquee-dot">✳</span> BUILD <span class="marquee-dot">✳</span> CREATE <span class="marquee-dot">✳</span> LEARN <span class="marquee-dot">✳</span> PROBLEM SOLVING <span class="marquee-dot">✳</span> ARTIFICIAL INTELLIGENCE <span class="marquee-dot">✳</span> CREATIVE EDITING <span class="marquee-dot">✳</span></div>
+ </div>
+</div>
 
 <section id="about" class="reveal">
 <div class="section-top"><div><div class="index">01 — INTRODUCTION</div><h2 class="heading">A little about<br>who I am.</h2></div><p class="section-note">A curious learner with an interest in technology, problem-solving and creative collaboration.</p></div>
@@ -228,6 +251,17 @@ document.getElementById('year').textContent=new Date().getFullYear();
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
+const particleLayer=document.createElement('div');particleLayer.className='ambient-particles';particleLayer.setAttribute('aria-hidden','true');document.body.prepend(particleLayer);
+if(!reduced){
+ for(let i=0;i<28;i++){
+  const p=document.createElement('span');p.className='ambient-particle';
+  p.style.left=((i*37)%100)+'%';p.style.top=(100+((i*19)%80))+'%';
+  p.style.setProperty('--delay',(-((i*1.7)%24))+'s');
+  p.style.setProperty('--duration',(18+(i%9)*2)+'s');
+  p.style.setProperty('--drift',(((i%7)-3)*22)+'px');
+  particleLayer.appendChild(p);
+ }
+}
 const progress=document.createElement('div');progress.className='scroll-progress';document.body.appendChild(progress);
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let scrollTick=false;
