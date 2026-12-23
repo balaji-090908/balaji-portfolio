@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070910">
+<meta name="description" content="Balaji R. — Computer Science Engineering student, developer and creative editor.">
+<title>Balaji R. — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070910;--panel:#0d1220;--panel2:#111a2c;--text:#f4f7ff;--muted:#8e9bb3;--blue:#58c8ff;--violet:#8c79ff;--line:rgba(151,177,220,.15);--mono:"DM Mono",monospace;--sans:"Manrope",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 75% 8%,rgba(60,119,255,.13),transparent 34%),radial-gradient(ellipse at 5% 50%,rgba(91,73,194,.09),transparent 34%)}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+header{position:fixed;top:0;left:0;width:100%;z-index:50;background:rgba(7,9,16,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.2rem;font-weight:800;letter-spacing:-.06em}.logo em{font-style:normal;color:var(--blue)}
+.navlinks{display:flex;align-items:center;gap:32px;font-size:.82rem;color:#aeb9cc}
+.navlinks a{transition:.2s}.navlinks a:hover{color:var(--blue)}
+.nav-cta{border:1px solid rgba(88,200,255,.45);padding:10px 16px;border-radius:6px;color:var(--blue)}
+.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:7px;padding:8px 11px}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:70px;padding-top:110px;position:relative}
+.kicker{font:11px var(--mono);letter-spacing:.17em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:12px}
+.kicker:before{content:"";width:28px;height:1px;background:var(--blue)}
+.hero h1{font-size:clamp(4.1rem,8vw,7.7rem);letter-spacing:-.095em;line-height:.94;margin:26px 0 23px;font-weight:800}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:1px rgba(231,240,255,.65)}
+.hero h2{font-size:1.18rem;font-weight:600;color:#c5d2e8;margin-bottom:15px}
+.hero-copy{max-width:600px;color:var(--muted);font-size:.98rem}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:14px 19px;border-radius:5px;font-size:.83rem;font-weight:800;transition:.25s;border:1px solid var(--line)}
+.btn-main{background:var(--blue);color:#07111b;border-color:var(--blue)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+.btn:hover{transform:translateY(-3px)}
+.hero-meta{display:flex;gap:25px;margin-top:46px;color:var(--muted);font:10px var(--mono);letter-spacing:.06em}
+.hero-meta span:before{content:"↗";color:var(--blue);margin-right:7px}
+.visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:470px}
+.orbit{width:min(390px,80vw);aspect-ratio:1;border:1px solid rgba(88,200,255,.22);border-radius:50%;position:relative;display:grid;place-items:center;box-shadow:0 0 100px rgba(53,120,255,.09),inset 0 0 70px rgba(53,120,255,.05)}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(140,121,255,.2);border-radius:50%;inset:26px;transform:rotate(-28deg) scaleX(1.25)}
+.orbit:after{inset:58px;transform:rotate(48deg) scaleX(1.35);border-color:rgba(88,200,255,.18)}
+.core{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#182a48,#0c1425);border:1px solid rgba(88,200,255,.45);box-shadow:0 0 65px rgba(88,200,255,.2);font-size:3.5rem;font-weight:800;letter-spacing:-.1em;color:#eaf8ff;position:relative;z-index:2}
+.float-label{position:absolute;background:rgba(13,18,32,.9);border:1px solid var(--line);padding:10px 13px;border-radius:6px;font:10px var(--mono);color:#c5d2e8;backdrop-filter:blur(10px)}
+.float-label b{color:var(--blue);font-weight:500}.fl1{top:48px;right:-3px}.fl2{bottom:70px;left:-8px}.fl3{bottom:10px;right:22px}
+.scroll{position:absolute;bottom:25px;left:0;color:#718099;font:9px var(--mono);letter-spacing:.18em}
+section{padding:112px 0;position:relative}
+.section-top{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:42px}
+.index{font:11px var(--mono);color:var(--blue);letter-spacing:.15em;margin-bottom:13px}
+h2.heading{font-size:clamp(2.3rem,5vw,4rem);line-height:1.04;letter-spacing:-.075em}
+.section-note{max-width:350px;color:var(--muted);font-size:.85rem}
+.about-layout{display:grid;grid-template-columns:1fr .8fr;gap:18px}
+.about-main,.about-side,.skill-card,.project-card,.journey-card,.cert-card{background:linear-gradient(145deg,rgba(18,27,45,.94),rgba(10,15,27,.94));border:1px solid var(--line);border-radius:9px}
+.about-main{padding:34px}
+.about-main p{color:#aab7cc;font-size:.96rem;max-width:720px}
+.about-main p+p{margin-top:15px}
+.about-quote{margin-top:28px;padding:18px 20px;border-left:2px solid var(--blue);background:rgba(88,200,255,.055);color:#d9e9fa;font-size:.9rem}
+.about-side{padding:27px;display:flex;flex-direction:column;justify-content:space-between}
+.side-label{font:10px var(--mono);letter-spacing:.15em;color:var(--blue);text-transform:uppercase}
+.detail{padding:17px 0;border-bottom:1px solid var(--line)}
+.detail:last-child{border:0}.detail small{display:block;color:#6f7e98;font:10px var(--mono);margin-bottom:5px}.detail strong{font-size:.9rem;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.stat{padding:22px 25px;background:#0c1220;border:1px solid var(--line);border-radius:8px;position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;right:-35px;top:-45px;width:100px;height:100px;border-radius:50%;background:rgba(88,200,255,.08);filter:blur(10px)}
+.stat strong{font-size:2.35rem;letter-spacing:-.07em;display:block;line-height:1.2}
+.stat span{font:10px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.skill-card{padding:24px;min-height:180px;transition:.25s}
+.skill-card:hover,.project-card:hover,.cert-card:hover{transform:translateY(-5px);border-color:rgba(88,200,255,.4)}
+.skill-no{font:10px var(--mono);color:var(--blue)}
+.skill-card h3{font-size:1.02rem;margin:28px 0 7px}
+.skill-card p{font-size:.81rem;color:var(--muted)}
+.skill-line{height:2px;background:linear-gradient(90deg,var(--blue),transparent);margin-top:22px;width:55%}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
+.project-card{padding:29px;min-height:300px;position:relative;overflow:hidden;transition:.25s}
+.project-card:after{content:attr(data-number);position:absolute;right:20px;top:10px;font-size:6rem;font-weight:800;letter-spacing:-.1em;color:rgba(130,164,220,.055)}
+.project-type{font:10px var(--mono);color:var(--blue);letter-spacing:.13em}
+.project-card h3{font-size:1.5rem;letter-spacing:-.04em;margin:25px 0 5px}
+.project-sub{color:#d2def1;font-size:.86rem;margin-bottom:17px}
+.project-card p{font-size:.85rem;color:var(--muted);max-width:490px}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:24px}
+.pill{font:9px var(--mono);padding:6px 9px;border:1px solid var(--line);border-radius:3px;color:#b7c7df}
+.journey-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.journey-card{padding:26px}
+.journey-card h3{font-size:1rem;margin:10px 0 6px}
+.journey-card p{font-size:.84rem;color:var(--muted)}
+.journey-icon{font-size:1.3rem;color:var(--blue)}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.cert-card{padding:21px;transition:.25s}
+.cert-card small{font:9px var(--mono);color:var(--blue);text-transform:uppercase;letter-spacing:.1em}
+.cert-card h3{font-size:.95rem;margin-top:13px}
+.contact-box{border:1px solid rgba(88,200,255,.24);border-radius:10px;padding:45px;background:radial-gradient(ellipse at 90% 0%,rgba(88,200,255,.12),transparent 40%),#0c1322;display:flex;justify-content:space-between;align-items:center;gap:25px}
+.contact-box h2{font-size:clamp(2rem,4vw,3.3rem);letter-spacing:-.07em;line-height:1.1;margin:12px 0}
+.contact-box p{color:var(--muted);font-size:.88rem}
+.socials{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}
+.socials a{font:10px var(--mono);color:var(--blue);border:1px solid rgba(88,200,255,.3);padding:9px 12px;border-radius:4px}
+.contact-mark{font-size:5rem;color:rgba(88,200,255,.55);font-weight:800}
+footer{padding:26px 0;border-top:1px solid var(--line);color:#6e7b91;font:10px var(--mono)}
+footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:20px;padding-top:140px}.visual{min-height:400px}.about-layout{grid-template-columns:1fr}.skills-grid{grid-template-columns:repeat(2,1fr)}.section-top{display:block}.section-note{margin-top:15px}.contact-mark{display:none}}
+@media(max-width:620px){.wrap{width:calc(100% - 30px)}.nav{height:68px}.menu{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;width:100%;background:#0b101d;padding:22px 25px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.nav-cta{display:none}.hero{min-height:auto;padding:130px 0 70px}.hero h1{font-size:4.2rem}.hero-meta{gap:13px;flex-wrap:wrap}.visual{min-height:330px}.orbit{width:290px}.core{width:140px;height:140px;font-size:2.7rem}.fl1{right:-5px;top:30px}.fl2{left:-5px;bottom:40px}.fl3{right:0;bottom:0}section{padding:78px 0}.about-main,.about-side{padding:23px}.stats{grid-template-columns:1fr}.skills-grid{grid-template-columns:1fr 1fr}.skill-card{padding:17px;min-height:165px}.projects,.journey-grid,.cert-grid{grid-template-columns:1fr}.project-card{min-height:0;padding:23px}.contact-box{padding:28px 22px}.section-top{margin-bottom:28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#home">BALAJI<em>.</em></a>
+<button class="menu" id="menu" aria-label="Open menu">☰</button>
+<nav class="navlinks" id="navlinks"><a href="#about">ABOUT</a><a href="#skills">SKILLS</a><a href="#work">PROJECTS</a><a href="#journey">JOURNEY</a><a href="#contact">CONTACT</a></nav>
+<a class="nav-cta" href="#contact">LET'S TALK ↗</a>
+</div></header>
+<main>
+<div class="wrap">
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="kicker">COMPUTER SCIENCE & ENGINEERING</div>
+<h1>Balaji<span>R.</span></h1>
+<h2>A Computer Science Engineer.</h2>
+<p class="hero-copy">I turn curiosity into code, ideas into projects, and creativity into meaningful digital experiences. Currently learning, building and exploring at Chennai Institute of Technology.</p>
+<div class="hero-actions"><a class="btn btn-main" href="#work">EXPLORE MY WORK <b>↗</b></a><a class="btn btn-ghost" href="#about">MORE ABOUT ME <b>↓</b></a></div>
+<div class="hero-meta"><span>CHENNAI, INDIA</span><span>STUDENT DEVELOPER</span><span>OPEN TO LEARNING</span></div>
+</div>
+<div class="visual">
+<div class="orbit"><div class="core">BR.</div><div class="float-label fl1"><b>01</b> / CODE & LOGIC</div><div class="float-label fl2"><b>02</b> / CREATIVE EDITING</div><div class="float-label fl3"><b>03</b> / ALWAYS LEARNING</div></div>
+</div>
+<div class="scroll">SCROLL TO EXPLORE &nbsp; ↓</div>
+</section>
+
+<section id="about" class="reveal">
+<div class="section-top"><div><div class="index">01 — INTRODUCTION</div><h2 class="heading">A little about<br>who I am.</h2></div><p class="section-note">A curious learner with an interest in technology, problem-solving and creative collaboration.</p></div>
+<div class="about-layout">
+<div class="about-main"><p>I'm <strong>Balaji R.</strong>, a Computer Science Engineering student at <strong>Chennai Institute of Technology</strong>. My interests span programming, data structures and algorithms, artificial intelligence and digital content creation.</p><p>I enjoy breaking down problems, learning concepts by implementing them, and working with people on creative and technical activities. Alongside coding, video editing and social media outreach have helped me build a creative perspective and communication skills.</p><div class="about-quote">“Stay curious. Keep building. Let consistency do the talking.”</div></div>
+<div class="about-side"><div class="side-label">QUICK PROFILE / 2026</div><div><div class="detail"><small>EDUCATION</small><strong>B.E. Computer Science & Engineering</strong></div><div class="detail"><small>INSTITUTION</small><strong>Chennai Institute of Technology</strong></div><div class="detail"><small>CORE INTERESTS</small><strong>Software · AI · Creative Media</strong></div><div class="detail"><small>PERSONAL BRAND</small><strong>balaji_090908</strong></div></div></div>
+</div>
+<div class="stats"><div class="stat"><strong>100<span style="color:var(--blue)">+</span></strong><span>LeetCode problems</span></div><div class="stat"><strong>50</strong><span>CodeChef problems</span></div><div class="stat"><strong style="font-size:1.8rem">BRONZE</strong><span>Problem Solver badge</span></div></div>
+</section>
+
+<section id="skills" class="reveal">
+<div class="section-top"><div><div class="index">02 — TOOLKIT</div><h2 class="heading">Skills I bring<br>to the table.</h2></div><p class="section-note">Technical fundamentals paired with creative and communication skills. Always a work in progress.</p></div>
+<div class="skills-grid">
+<div class="skill-card"><div class="skill-no">SKILL / 01</div><h3>C++ Programming</h3><p>Building programming fundamentals and writing solutions to coding problems.</p><div class="skill-line"></div></div>
+<div class="skill-card"><div class="skill-no">SKILL / 02</div><h3>DSA & Problem Solving</h3><p>Developing logical thinking through data structures, algorithms and practice.</p><div class="skill-line"></div></div>
+<div class="skill-card"><div class="skill-no">SKILL / 03</div><h3>Video Editing</h3><p>Editing event footage and shaping clips into engaging visual stories.</p><div class="skill-line"></div></div>
+<div class="skill-card"><div class="skill-no">SKILL / 04</div><h3>Social Media Outreach</h3><p>Supporting content coordination, communication and digital engagement.</p><div class="skill-line"></div></div>
+</div>
+</section>
+
+<section id="work" class="reveal">
+<div class="section-top"><div><div class="index">03 — SELECTED WORK</div><h2 class="heading">Ideas in progress.</h2></div><p class="section-note">Academic concepts and team explorations that connect technology with real-world challenges.</p></div>
+<div class="projects">
+<article class="project-card" data-number="01"><div class="project-type">IOT / WATER MONITORING</div><h3>NeerKaapaaan</h3><div class="project-sub">IoT-based Water Quality Monitoring Boat</div><p>A college project concept exploring an IoT-enabled boat for water-quality monitoring. The idea focuses on connected sensing and data collection to support observation of water conditions.</p><div class="pills"><span class="pill">INTERNET OF THINGS</span><span class="pill">SENSING</span><span class="pill">DATA COLLECTION</span></div></article>
+<article class="project-card" data-number="02"><div class="project-type">DESIGN THINKING / SUSTAINABILITY</div><h3>EcoVision’X</h3><div class="project-sub">Eco-Friendly Borewell Drilling</div><p>A design-thinking project exploring an acoustic barrier or canopy concept to help reduce drilling noise, with a focus on a practical, low-cost prototype.</p><div class="pills"><span class="pill">SUSTAINABILITY</span><span class="pill">PROTOTYPING</span><span class="pill">DESIGN THINKING</span></div></article>
+</div>
+</section>
+
+<section id="journey" class="reveal">
+<div class="section-top"><div><div class="index">04 — EXPERIENCE</div><h2 class="heading">The journey<br>so far.</h2></div><p class="section-note">Every role and learning experience adds another perspective.</p></div>
+<div class="journey-grid">
+<div class="journey-card"><div class="journey-icon">⌘</div><h3>Computer Science Student</h3><p>Studying B.E. Computer Science and Engineering at Chennai Institute of Technology and developing a foundation in computing.</p></div>
+<div class="journey-card"><div class="journey-icon">◈</div><h3>Student Leadership</h3><p>Served as School Pupil Leader and House Leader at Nazareth Matriculation Higher Secondary School.</p></div>
+<div class="journey-card"><div class="journey-icon">✳</div><h3>Creative Media</h3><p>Contributing to editing and event-content activities, including collaborative social media work.</p></div>
+<div class="journey-card"><div class="journey-icon">⌁</div><h3>Continuous Learning</h3><p>Learning through AI Fluency for Students, Workshop on AI and Python coursework.</p></div>
+</div>
+</section>
+
+<section class="reveal">
+<div class="section-top"><div><div class="index">05 — LEARNING LOG</div><h2 class="heading">Certifications &<br>learning.</h2></div><p class="section-note">A growing collection of learning experiences and workshops.</p></div>
+<div class="cert-grid"><div class="cert-card"><small>AI / LEARNING</small><h3>AI Fluency for Students</h3></div><div class="cert-card"><small>AI / WORKSHOP</small><h3>Workshop on AI</h3></div><div class="cert-card"><small>PROGRAMMING</small><h3>Python Course</h3></div></div>
+</section>
+
+<section id="contact" class="reveal">
+<div class="contact-box"><div><div class="index">06 — GET IN TOUCH</div><h2>Let's create<br>something meaningful.</h2><p>Connect with me, explore my work, or follow my learning journey.</p><div class="socials"><a href="https://github.com/balaji-090908" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="https://www.linkedin.com/in/balaji090908/" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="https://www.instagram.com/balaji_090908/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a></div></div><div class="contact-mark">↗</div></div>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><span>© <span id="year"></span> BALAJI R. — PERSONAL PORTFOLIO</span><span>DESIGNED WITH INTENT. BUILT TO EVOLVE.</span></div></footer>
+<script>
+const menu=document.getElementById('menu'),links=document.getElementById('navlinks');
+menu.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body></html>
